@@ -23,6 +23,9 @@ One interface where any human or agent can answer: **"what open assets exist for
 - [x] Schema v1.1 (schema.json) — added grade/grade_reason/generated_by/provenance (optional, non-breaking)
 - [x] Search honors grading: gold boost, archive hidden by default (`--all` to include)
 - [x] CONTRIBUTING.md + AGENTS.md (dual-audience: human contributors and consuming/contributing agents)
+- [x] LEGAL.md (contributor reps/warranties, AS-IS disclaimer, takedown) + scripts/validate.py CI
+- [x] Static gallery (scripts/generate_gallery.py → gallery/index.html: thumbnails, provider/kind/grade filters, client-side search, works from file://)
+- [x] Semantic search (scripts/semantic_search.py: MiniLM ONNX, 3.6MB embeddings; `search "vibe"` + `--image caption.txt` for BLIP/CLIP/LLaVA reference-image flow). Optional deps only; core CLI remains stdlib-only.
 - [x] Poly Haven indexer (2,286 records: models, HDRIs, materials) — API-backed, formats incl. blend/gltf/fbx
 - [x] Kenney indexer (200 packs; paginated category scrape)
 - [x] Quaternius indexer (10 curated seed packs; site is JS-driven, seed-list approach)
@@ -31,13 +34,15 @@ One interface where any human or agent can answer: **"what open assets exist for
 - [ ] CI: weekly reindex + schema validation (GitHub Action)
 - [ ] Kenney/Quaternius direct zip resolution at download time (scrape zip link from pack page)
 
-## Roadmap
+- [x] Kenney/Quaternius direct zip resolution at download time — *Kenney done via page scrape hint; Quaternius pending*
+- [x] Static gallery (`scripts/generate_gallery.py` → gallery/index.html, 1 file, thumbnails + filters, works from file://)
+- [x] Semantic search (`scripts/semantic_search.py`, MiniLM-L6-v2 ONNX, 3.6MB embeddings for 2.5k assets, optional deps — core CLI stays stdlib-only)
+- [x] Image→caption→search bridge (`--image caption.txt`; caption produced by any local BLIP/CLIP/LLaVA the user already runs)
 
 ### v1 — breadth + semantics
 - [ ] More adapters: Openverse (CC0 filter), Smithsonian Open Access, Blend Swap CC0, ambientCG (CC0 materials), KayKit (CC0)
-- [ ] Embedding search over `description` (local sentence-transformers → sqlite-vec; agents query "cozy medieval tavern interior vibe")
-- [ ] Collection manifests: curated bundles ("fantasy village starter", "sci-fi corridor set") as JSON lists of asset ids
-- [ ] `cc0a download <collection>` — fetch an entire starter set in one shot
+- [ ] Native CLIP image embeddings for true image→asset search (skip the caption step; heavier, opt-in)
+- [ ] Collections manifests + `cc0a download <collection>`
 
 ### v2 — contribution loop + style layer
 - [ ] Grading pipeline: automated signals (polycount, texture res, broken files) + community votes → `grade` field; archived records compress to text-only stubs keeping description + provenance so nothing is ever lost

@@ -14,6 +14,7 @@
     "description": { "type": "string", "description": "Plain-text description for keyword/vibe search now, embedding search later." },
     "engine_targets": { "type": "array", "items": { "type": "string", "enum": ["blender", "godot", "unreal"] } },
     "preview_url": { "type": "string" },
+    "categories": { "type": "array", "items": { "type": "string" }, "description": "Provider-native categories (broader than tags; used for filtering/facets)." },
     "grade": {
       "type": "string",
       "enum": ["gold", "silver", "bronze", "archive"],

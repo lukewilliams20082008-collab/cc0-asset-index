@@ -54,6 +54,7 @@ def main():
                 "description": desc,
                 "engine_targets": engines,
                 "preview_url": f"https://cdn.polyhaven.com/asset_img/thumbs/{slug}.png?width=400",
+                "categories": sorted(set(meta.get("categories", []))),
                 "source": {
                     "provider": "Poly Haven",
                     "url": f"https://polyhaven.com/a/{slug}",

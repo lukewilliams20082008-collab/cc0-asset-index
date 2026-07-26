@@ -22,6 +22,27 @@ python3 scripts/cc0a download polyhaven:ArmChair_01 --dir assets   # -> assets/c
 python3 scripts/cc0a reindex                                      # regenerate the whole index
 ```
 
+### Browse visually
+
+```bash
+python3 scripts/generate_gallery.py   # -> gallery/index.html (single self-contained file)
+xdg-open gallery/index.html           # thumbnails, provider/kind/grade filters, live search
+```
+
+The gallery is one static HTML file — hotlinked thumbnails, zero hosting, works from `file://`. Click any asset id to copy it, then `cc0a download <id>`.
+
+### Semantic ("vibe") search
+
+```bash
+# one-time setup: pip install numpy onnxruntime huggingface_hub
+#   hf download Xenova/all-MiniLM-L6-v2 onnx/model_quantized.onnx vocab.txt --local-dir ~/.cache/cc0-asset-index/minilm
+python3 scripts/semantic_search.py embed
+python3 scripts/semantic_search.py search "cozy medieval tavern interior"
+python3 scripts/semantic_search.py search --image caption.txt   # BLIP/CLIP/VLM caption of a reference image
+```
+
+Image-based flow: caption any reference image with your favorite local VLM (BLIP, LLaVA, etc.), save the caption to a text file, pass it via `--image`. Lighter than generating a new asset from scratch — find the closest existing CC0 thing first.
+
 Downloads land in `assets/cc0/<provider>/<slug>/` with a `LICENSE.json` next to them — the full provenance record.
 
 ## Importing into your editor
