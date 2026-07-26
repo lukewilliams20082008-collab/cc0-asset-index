@@ -14,6 +14,24 @@
     "description": { "type": "string", "description": "Plain-text description for keyword/vibe search now, embedding search later." },
     "engine_targets": { "type": "array", "items": { "type": "string", "enum": ["blender", "godot", "unreal"] } },
     "preview_url": { "type": "string" },
+    "grade": {
+      "type": "string",
+      "enum": ["gold", "silver", "bronze", "archive"],
+      "description": "Optional quality grade. Default (absent) = ungraded, treated as silver. 'archive' records are demoted from default search results but never deleted."
+    },
+    "grade_reason": { "type": "string", "description": "Short justification when grade is assigned (e.g. 'low-res textures', 'community-enhanced v2')." },
+    "generated_by": { "type": "string", "description": "If AI/procedurally generated: the model/tool + version (e.g. 'TRELLIS-2024-12'). Required for AI-generated contributions." },
+    "provenance": {
+      "type": "object",
+      "description": "Enhancement lineage. Present when this record supersedes an earlier version; the original is archived, never deleted.",
+      "properties": {
+        "original_id": { "type": "string", "description": "id of the archived record this enhances" },
+        "enhanced_with": { "type": "string", "description": "tool/model used for the enhancement" },
+        "enhanced_by": { "type": "string", "description": "contributor handle" },
+        "date": { "type": "string", "description": "ISO date" },
+        "note": { "type": "string" }
+      }
+    },
     "source": {
       "type": "object",
       "required": ["provider", "url"],

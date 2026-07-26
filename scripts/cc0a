@@ -95,10 +95,12 @@ def cmd_search(args):
         s += sum(1 for t in terms if t in r["description"].lower())
         if r["kind"] == "kit":
             s += 1
+        # grade weighting: gold up, archive hidden unless --all
+        s += {"gold": 2, "silver": 0, "bronze": -1, "archive": -100}.get(r.get("grade"), 0)
         return s
 
     hits = [(score(r), r) for r in records]
-    hits = [h for h in hits if h[0] >= 0]
+    hits = [h for h in hits if h[0] >= 0 and (args.all or h[1].get("grade") != "archive")]
     if args.kind:
         hits = [h for h in hits if h[1]["kind"] == args.kind]
     hits.sort(key=lambda h: -h[0])
@@ -184,6 +186,7 @@ def main():
     p.add_argument("query", nargs="+")
     p.add_argument("--kind", choices=["kit", "model", "hdri", "material", "scene"])
     p.add_argument("--limit", type=int, default=15)
+    p.add_argument("--all", action="store_true", help="include archived (grade=archive) records")
     p = sub.add_parser("info")
     p.add_argument("asset_id")
     p = sub.add_parser("download")
