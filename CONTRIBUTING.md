@@ -13,6 +13,8 @@ That means:
 
 If you are not 100% sure an asset or source is CC0-equivalent, **it does not go in**. When in doubt, leave it out or open an issue to discuss first. License validation happens at index time and is the foundation of the whole project — one bad record erodes trust in every record.
 
+By contributing, you accept the contributor representations in [LEGAL.md](LEGAL.md) — read it before your first PR. Malicious or repeat license violations result in a permanent ban from the project.
+
 ### AI-generated assets
 
 AI-generated assets are welcome **only if** the generating model's license dedicates outputs to the public domain or CC0-equivalent, and the contributor explicitly dedicates their own contribution as CC0. Record the generator in the record's `generated_by` field (see schema). This keeps the door open for open-source generation to grow the library without contaminating it.

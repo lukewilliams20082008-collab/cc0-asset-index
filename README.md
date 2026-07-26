@@ -61,4 +61,4 @@ Downloads land in `assets/cc0/<provider>/<slug>/` with a `LICENSE.json` next to 
 
 ## License of this repo
 
-Index tooling: MIT. Asset records are metadata; the assets themselves are CC0 by their respective authors (see each record's `source.url`).
+Index tooling: MIT. Asset records are metadata; the assets themselves are CC0 by their respective authors (see each record's `source.url`). Contributor representations, maintainer disclaimer, and takedown policy: [LEGAL.md](LEGAL.md).
