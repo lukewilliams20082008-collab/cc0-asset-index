@@ -1,0 +1,5 @@
+data/index.sqlite
+data/*.jsonl
+!data/.gitkeep
+assets/
+__pycache__/

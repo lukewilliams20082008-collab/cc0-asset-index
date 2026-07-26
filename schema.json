@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CC0 Asset Index record",
+  "type": "object",
+  "required": ["id", "name", "license", "attribution_required", "kind", "formats", "tags", "description", "engine_targets", "source"],
+  "properties": {
+    "id": { "type": "string", "description": "provider:slug, e.g. polyhaven:ArmChair_01" },
+    "name": { "type": "string" },
+    "license": { "type": "string", "enum": ["CC0"], "description": "Index-time validated. Only CC0/public-domain records are admitted." },
+    "attribution_required": { "type": "boolean", "const": false },
+    "kind": { "type": "string", "enum": ["kit", "model", "hdri", "material", "scene"], "description": "kit = composable modular pack (best for environment scaffolding); model = single asset" },
+    "formats": { "type": "array", "items": { "type": "string" } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "description": { "type": "string", "description": "Plain-text description for keyword/vibe search now, embedding search later." },
+    "engine_targets": { "type": "array", "items": { "type": "string", "enum": ["blender", "godot", "unreal"] } },
+    "preview_url": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["provider", "url"],
+      "properties": {
+        "provider": { "type": "string" },
+        "url": { "type": "string" },
+        "files_api": { "type": "string", "description": "Optional API endpoint that resolves download URLs per format" }
+      }
+    }
+  }
+}
